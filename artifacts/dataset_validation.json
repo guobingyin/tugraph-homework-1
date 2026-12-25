@@ -1,0 +1,87 @@
+{
+  "source": "teacher-provided files (person.csv, movie.csv, produce.csv)",
+  "counts": {
+    "person": 665,
+    "movie": 54,
+    "produce": 60
+  },
+  "unique_ids": {
+    "person": 665,
+    "movie": 54
+  },
+  "unique_produce_pairs": 60,
+  "persons_with_produce": 45,
+  "movies_with_produce": 36,
+  "isolated_person": 620,
+  "isolated_movie": 18,
+  "name_accent_fixes": 17,
+  "top_producers": [
+    [
+      "Bob Weinstein",
+      4
+    ],
+    [
+      "Harvey Weinstein",
+      4
+    ],
+    [
+      "Christopher Nolan",
+      3
+    ],
+    [
+      "Joel Silver",
+      3
+    ],
+    [
+      "Peter Jackson",
+      3
+    ],
+    [
+      "Francis Ford Coppola",
+      2
+    ],
+    [
+      "Gary Kurtz",
+      2
+    ],
+    [
+      "George Lucas",
+      2
+    ],
+    [
+      "Adam McKay",
+      1
+    ],
+    [
+      "Alfonso Cuarón",
+      1
+    ]
+  ],
+  "rating_stats": {
+    "G": {
+      "movies": 1,
+      "avg_duration": 88.0
+    },
+    "NR": {
+      "movies": 1,
+      "avg_duration": 96.0
+    },
+    "PG": {
+      "movies": 9,
+      "avg_duration": 105.67
+    },
+    "PG-13": {
+      "movies": 14,
+      "avg_duration": 139.43
+    },
+    "R": {
+      "movies": 29,
+      "avg_duration": 129.97
+    }
+  },
+  "sha256": {
+    "person.csv": "124475ef84ceaff40ab4717d92e0590a76d9ea9599c0c5b304799e47c486956a",
+    "movie.csv": "b1f678b574e8a562b54ea608b54d49c84f9d7104c7ce6e88cda46e4139c3e87f",
+    "produce.csv": "f31c2520af6b1c8698194cde521400997ec99abb90b721b771e81acb001bcf08"
+  }
+}

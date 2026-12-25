@@ -1,0 +1,73 @@
+TuGraph 实验1 · movie_graph · 运行核验记录（2026-12-25，Asia/Shanghai）
+========================================================================
+环境：阿里云 ECS 试用实例；TuGraph 4.5.0 Mini Runtime（Docker）；通过本机 SSH 隧道访问 Browser。
+本文件只记录在 TuGraph Browser 中实际执行后看到的界面结果；不含服务器地址、账号、口令或密钥。
+
+一、导入结果（Browser「数据导入」成功页）
+person.csv : 总共 665 条，插入 665，更新 0，错误 0，索引冲突 0
+movie.csv  : 总共  54 条，插入  54，更新 0，错误 0，索引冲突 0
+produce.csv: 总共  60 条，插入  60，更新 0，错误 0，索引冲突 0
+
+二、Cypher 计数
+MATCH (p:person) RETURN count(p) AS person_count              -> 665
+MATCH (m:movie) RETURN count(m) AS movie_count                -> 54
+MATCH ()-[r:produce]->() RETURN count(r) AS produce_count     -> 60
+MATCH (p:person)-[:produce]->(m:movie {title: 'The Matrix'})
+  RETURN p.name AS producer, m.title AS movie                 -> Joel Silver | The Matrix
+
+三、增删改查（测试数据 id=999901）
+CREATE person {id:999901, name:'Test Producer', born:1990, poster_image:'test_poster.jpg'}
+  -> 1 行：999901 | Test Producer | 1990
+MATCH (p:person {id:999901}) RETURN p.id,p.name,p.born,p.poster_image
+  -> 999901 | Test Producer | 1990 | test_poster.jpg
+CREATE (p)-[r:produce]->(m:movie{id:1}) RETURN p.name,type(r),m.title
+  -> Test Producer | produce | The Matrix
+SET p.name='Test Producer Updated', p.born=1991 RETURN ...
+  -> 999901 | Test Producer Updated | 1991
+MATCH (p:person{id:999901})-[r:produce]->(m:movie) RETURN ...
+  -> Test Producer Updated | produce | The Matrix
+DELETE r
+  -> <SUMMARY> deleted 0 vertices, deleted 1 edges.
+DELETE p
+  -> <SUMMARY> deleted 1 vertices, deleted 0 edges.
+清理后：
+MATCH (p:person {id:999901}) RETURN count(p) AS remaining_test_person -> 0
+MATCH (p:person) RETURN count(p) AS person_count                      -> 665
+MATCH ()-[r:produce]->() RETURN count(r) AS produce_count             -> 60
+
+四、自设计聚合查询：制片人作品数 Top 10
+MATCH (p:person)-[:produce]->(m:movie)
+RETURN p.name AS producer, count(DISTINCT m) AS movie_count
+ORDER BY movie_count DESC, producer ASC LIMIT 10
+
+producer              | movie_count
+----------------------+------------
+Bob Weinstein         | 4
+Harvey Weinstein      | 4
+Christopher Nolan     | 3
+Joel Silver           | 3
+Peter Jackson         | 3
+Francis Ford Coppola  | 2
+Gary Kurtz            | 2
+George Lucas          | 2
+Adam McKay            | 1
+Alfonso Cuarón        | 1
+
+五、扩展聚合：按电影分级统计数量与平均时长
+MATCH (m:movie)
+RETURN m.rated AS rated, count(m) AS movie_count, avg(m.duration) AS avg_duration
+ORDER BY movie_count DESC
+
+rated | movie_count | avg_duration（界面原值）
+------+-------------+---------------------------
+R     | 29          | 129.9655172413793
+PG-13 | 14          | 139.42857142857142
+PG    | 9           | 105.66666666666667
+G     | 1           | 88
+NR    | 1           | 96
+
+六、模型
+点 person：id INT32 主键、name STRING、born INT32、poster_image STRING
+点 movie ：id INT32 主键、title STRING、tagline STRING、summary STRING、poster_image STRING、duration INT32、rated STRING
+边 produce：从 person 指向 movie，无属性。
+备注：produce 无属性；在 Browser 添加边表单中留空属性行无法保存（界面报 Illegal field type），于是通过 TuGraph 自带 Cypher 过程 CALL db.createEdgeLabel('produce', '[["person","movie"]]') 创建，随后在「模型定义」画布确认点类型 2、边类型 1 及 person→movie 箭头。

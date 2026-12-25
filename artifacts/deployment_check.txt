@@ -1,0 +1,22 @@
+﻿===== 系统 / 内核 =====
+Ubuntu 22.04.5 LTS
+Linux 5.15.0-204-generic x86_64
+===== 资源 =====
+vCPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:           7.3Gi       385Mi       1.4Gi       2.0Mi       5.6Gi       6.7Gi
+/dev/vda3        40G  7.3G   30G  20% /
+===== Docker =====
+Docker version 29.1.3, build 29.1.3-0ubuntu3~22.04.2
+active
+===== 运行中的 TuGraph 容器 =====
+tugraph_demo | reg.docker.alibaba-inc.com/fma/tugraph-mini-runtime-centos7:4.5.0 | Up 16 minutes | 127.0.0.1:7070->7070/tcp, 127.0.0.1:7687->7687/tcp, 127.0.0.1:9090->9090/tcp
+===== TuGraph 服务端启动日志（节选） =====
+
+[20261225 07:25:55.699918 0x00007f084c961a00 INFO  src/server/lgraph_server.cpp:268] Listening for RPC on port 9090
+[20261225 07:25:55.706374 0x00007f084c961a00 INFO  src/restful/server/rest_server.cpp:479] Listening for REST on port 7070
+[20261225 07:25:55.707214 0x00007f084c961a00 INFO  src/server/lgraph_server.cpp:302] Server started.
+===== HTTP 检查 =====
+TuGraph Browser HTTP status: 200
+===== 镜像磁盘占用 =====
+reg.docker.alibaba-inc.com/fma/tugraph-mini-runtime-centos7:4.5.0 | 2.86GB
