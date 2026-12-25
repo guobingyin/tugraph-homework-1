@@ -1,0 +1,9 @@
+# 未脱敏原图与本地临时/私密文件（不提交）
+raw/
+.tmp/
+.venv/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
